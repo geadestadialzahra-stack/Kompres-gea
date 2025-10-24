@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kompresi Gambar | Gea Destadia💻</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin: 40px; }
+        img { max-width: 300px; margin: 10px; }
+        .metrics { margin-top: 20px; font-size: 18px; }
+        .branding { margin-top: 40px; font-size: 16px; color: #555; }
+    </style>
+</head>
+<body>
+    <h1>Kompresi Gambar lengkap dengan PSNR & SSIM</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required><br><br>
+        <label>Persentase Kualitas (1–100):</label><br>
+        <input type="number" name="quality" value="50" min="1" max="100" required><br><br>
+        <button type="submit">Kompres Gambar</button>
+    </form>
+
+    {% if original %}
+    <div class="metrics">
+        <h2>Hasil Kompresi</h2>
+        <img src="{{ url_for('static', filename='uploads/' + original) }}" alt="Gambar Asli">
+        <img src="{{ url_for('static', filename='compressed/' + original) }}" alt="Gambar Terkompresi"><br>
+
+        <p><strong>SSIM:</strong> {{ '%.4f'|format(ssim) }}</p>
+        <p><strong>PSNR:</strong> {{ '%.2f'|format(psnr) }} dB</p>
+        <p><strong>Ukuran Asli:</strong> {{ ori_size }} KB</p>
+        <p><strong>Ukuran Terkompresi:</strong> {{ comp_size }} KB</p>
+        <p><strong>Penghematan:</strong> {{ savings }}%</p>
+        <a href="{{ url_for('download', filename=original) }}">Download Gambar Terkompresi📥 </a>
+    </div>
+    {% endif %}
+
+    <div class="branding">
+        <p>Hubungi Gea Destadia 📱</p>
+        <p>Universitas Negeri Semarang (UNNES)</p>
+        <p>Instagram: <a href="https://instagram.com/geadestadia_10">@geadestadia_10</a></p>
+        <p><em>"Belajar untuk jadi orang SUKSES bukan jadi orang SOMBONG🎓"</em></p>
+    </div>
+</body>
+</html>
